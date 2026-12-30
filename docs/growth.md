@@ -194,7 +194,7 @@ https://search.google.com/search-console directly.
   for the full numbers.
 
 ## 2026-09-18 — v1.C: capture the FBT queries already landing on the fee calculator
-- **Status:** testing *(reviewed 2026-10-23, extended to 2026-11-20; see Result)*
+- **Status:** shipped for FBT; COGS half abandoned, untested *(re-reviewed 2026-12-30; see Re-review)*
 - **Hypothesis:** GSC shows FBT-intent queries ("fulfilled by tiktok calculator",
   "tiktok fbt calculator", "tiktok (fbt calculator)") matched to
   `/tiktok-shop-fee-calculator/` at positions 54–75, a page that only mentions FBT
@@ -246,6 +246,17 @@ https://search.google.com/search-console directly.
   the v1.F links went live is the first sign those links work. Re-review 2026-11-20. If
   both pages are still unknown then, close this entry as `abandoned` (untested), not
   `failed`.
+- **Re-review (2026-12-30, 40 days late; GSC 2026-11-29 → 12-27, `docs/gsc-queries-1230.csv`):**
+  - FBT page: discovered 2026-11-16, indexed. **55 imp / 0 clicks / pos 35.9.** Queries naming
+    FBT or "fulfilled by tiktok": 10 imp @ 47.0 across 5 queries, all on this page (baseline
+    6 imp @ 67.2, all on the fee calculator).
+  - COGS page: still `url_is_unknown_to_google` 15 weeks after shipping. 0 impressions.
+- **Re-review learning:** The FBT bet held in direction: the dedicated page took over the intent
+  and ranks higher than the fee calculator did. The counts are tiny and the queries differ from
+  the baseline ones, so the size of the gain isn't reliable. The COGS bet was never tested. "tiktok
+  shop landed cost calculator" (the COGS page's topic) shows `/tools/` (13 imp @ 33.8) and the fee
+  calculator (3 @ 4.3) instead, so there is some demand for the page if Google finds it.
+- **Status update (2026-12-30):** `testing` → `shipped` (FBT) / `abandoned` (COGS, untested)
 
 ## 2026-09-18 — v1.B.1: strengthen the payout schedule page (best position on the site)
 - **Status:** shipped *(reviewed 2026-10-23)*
@@ -564,7 +575,7 @@ https://search.google.com/search-console directly.
   v1.H → **v1.I**; new payout-cluster pages moved v1.I → **v1.J**.
 
 ## 2026-10-23 — v1.I: deepen the payout schedule page from Seller Center docs it didn't use
-- **Status:** active
+- **Status:** shipped for the long tail; head-query target failed *(reviewed 2026-12-30)*
 - **Hypothesis:** `/tiktok-shop-payout-schedule/` gets most of the site's impressions (127 @
   19.0, 28d), but its head query "tiktok shop payout" sits at 40.6. The live SERP for that
   query mixes seller, creator and affiliate intent. Its AI Overview cites Seller Center's
@@ -589,8 +600,26 @@ https://search.google.com/search-console directly.
   (order A paid daily vs weekly-Friday vs monthly-1st), guarded by a test. Title and slug
   unchanged. Payout-less untouched.
 - **Deployed:** 2026-10-23 (pushed `8fbe174`); new section and H1 verified live.
-- **Result:** TBD — review 2026-11-20 (28d from deploy).
-- **Learning:** TBD.
+- **Result:** Reviewed 2026-12-30 (40 days late). Google's first recorded crawl after the deploy
+  was 2026-11-03.
+
+  | | Baseline 09-23 → 10-20 | 10-23 → 11-20 | 11-29 → 12-27 |
+  |---|---|---|---|
+  | Page | 126 imp / 0 clk @ 19.1 | 230 / 1 @ 12.5 | 270 / 1 @ 21.3 |
+  | "tiktok shop payout" | 33 @ 40.6 | 20 @ 49.0 | 24 @ 53.0 |
+  | Named queries | 4 | 8 | 25 |
+
+  - The baseline page figure re-pulls as 126 @ 19.1, against 127 @ 19.0 on 2026-10-23.
+  - The one click with a visible query (2026-12-08): "what time does tiktok pay out on wednesday".
+  - US only: 38 imp @ 41.1 → 69 @ 42.4 (baseline → latest window). GSC's country rows don't add up
+    to the page totals, so treat this as partial.
+- **Learning:** **The head query got worse (40.6 → 53.0), so the main target failed.** The long tail
+  widened as predicted: impressions doubled and named queries went from 4 to 25. Two limits on
+  that win. Many of the new queries read as creator payout questions ("when does tiktok pay you",
+  "what time does tiktok pay out on monday"), not seller ones. And US position didn't move, so the
+  good page average comes mostly from outside the target market. More sections on this page
+  probably won't move the head query.
+- **Status update (2026-12-30):** `active` → `shipped` (long tail) / `failed` (head query)
 
 ## 2026-10-23 — v1.J: page-quality fixes from the skill audit
 - **Status:** note. These are correctness and quality fixes with no ranking hypothesis of their
@@ -619,7 +648,7 @@ https://search.google.com/search-console directly.
   v1.J → **v1.K**.
 
 ## 2026-10-31 — v1.L: affiliate commission page, plus sitemap lastmod as a discovery bet
-- **Status:** active
+- **Status:** page shipped, ranking weak; sitemap half never shipped, untested *(reviewed 2026-12-30)*
 - **Hypothesis:** Google last downloaded `sitemap-index.xml` on 2026-06-19, and the sitemap
   had no `lastmod`, so it gave Google no reason to come back. Real per-page `lastmod` dates,
   plus a manual resubmit in GSC, should get the sitemap re-fetched. That would give
@@ -645,8 +674,20 @@ https://search.google.com/search-console directly.
 - **Unverified → checked 2026-11-23:** `curl -s https://marginready.com/sitemap-0.xml | grep -c lastmod`
   returns `0`. Cloudflare Pages builds from a shallow clone, so the sitemap half of this bet
   never shipped. It is a no-op, not a failure of the hypothesis.
-- **Result:** TBD — review 2026-12-01 (28 days after deploy).
-- **Learning:** TBD.
+- **Result:** Reviewed 2026-12-30 (29 days late).
+  - KPI 1, sitemap re-fetch: **untested.** `last_downloaded` is still 2026-06-19 (194 days). The
+    live sitemap still has 0 `lastmod` tags, so the change never reached Google.
+  - KPI 2, discovery: 3 of 4 found (affiliate 11-03, `/tools/` and FBT 11-16). COGS still unknown.
+    None of it can be credited to the sitemap.
+  - KPI 3, first impressions: met. 36 imp / 0 clicks @ 52.3 for 11-03 → 12-01, then **21 / 0 @ 63.4**
+    for 11-29 → 12-27.
+  - Target query "tiktok shop affiliate commission": 1 imp @ 68.0, then 7 @ 79.6.
+- **Learning:** The page got indexed fast but isn't competitive: at 8 weeks the target query sits
+  around position 80. The query with calculator intent does better: "tiktok shop affiliate
+  commission calculator" is at 31.0 here (3 imp) and at 8.0 on the fee calculator (3 imp).
+  Inference from small counts: this site can rank for "calculator" queries and not for
+  informational head terms. The `lastmod` idea needs a full-history build before it can be judged.
+- **Status update (2026-12-30):** `active` → page `shipped`, sitemap `abandoned` (untested)
 
 ## 2026-11-23 — checkpoint: 9 of 10 indexed; discovery came through internal links, not the sitemap
 - **Status:** note. A snapshot, not a new bet. It updates the v1.F (2026-09-23, `failed`) and
@@ -680,7 +721,7 @@ https://search.google.com/search-console directly.
 
 
 ## 2026-11-23 — v1.M: beginner seller page on a low-competition query
-- **Status:** active
+- **Status:** active *(discovery reviewed 2026-12-30: met; position review 2027-01-18)*
 - **Hypothesis:** `how to sell on tiktok shop for beginners` (DataForSEO 480 SV/mo, KD 2; pages
   ranking now average ~3 referring domains) is winnable for a low-authority site. The live
   SERP (2026-11-23, Treg call `1f81fe69…`) is TikTok's own pages plus setup-step guides
@@ -699,8 +740,12 @@ https://search.google.com/search-console directly.
 - **Confound:** v1.L's affiliate page review (2026-12-01) overlaps this window; the footer link
   is now on every page.
 - **Deployed:** 2026-11-23 (pushed `3d79169`); page, sitemap entry and `/tools/` links verified live.
-- **Result:** TBD — review 28 days after deploy for discovery; 8 weeks for position (see the
-  2026-11-23 checkpoint on discovery lag).
+- **Result (discovery, reviewed 2026-12-30, 9 days late):** **KPI 1 met.** Unknown on 2026-11-26,
+  first impressions by 12-01, now indexed (last crawled 12-18).
+  Early position read, 11-29 → 12-27: **233 imp / 0 clicks @ 76.8**. Weekly position is slipping:
+  71.2, 73.2, 79.4, 85.3 (weeks of 11-30 to 12-21). "how to sell on tiktok shop for beginners":
+  1 imp @ 89.0. "how to sell on tiktok shop": 70 @ 84.0.
+- **Position result:** TBD — review 2027-01-18 (8 weeks). Page 1 looks unlikely from here.
 - **Learning:** TBD.
 
 ## 2026-11-23 — v1.N: sales breakdown chart as a linkable image
@@ -721,3 +766,27 @@ https://search.google.com/search-console directly.
 - **Deployed:** 2026-11-23 (pushed `670fa09`); inline chart, PNG, SVG and og:image verified live.
 - **Result:** TBD — review 28 days after the first link-track post that uses it.
 - **Learning:** TBD.
+
+## 2026-12-30 — checkpoint: overdue reviews; calculator queries are the part that's moving
+- **Status:** note. A snapshot, not a new bet. Reviews are in the v1.C, v1.I, v1.L and v1.M entries.
+- **Numbers (GSC 2026-11-29 → 12-27; baseline 2026-09-23 → 10-20):**
+  - Site: **857 imp / 1 click @ 42.8** (201 / 1 @ 29.1). 10 of 11 URLs indexed; COGS is unknown.
+  - The new beginner page (233 @ 76.8) drags the average down. Without it the site is at ~30.1.
+  - `/tiktok-shop-fee-calculator/`: 69 imp @ **18.8** (51 @ 56.4). US only: 41 @ 21.6 (33 @ 60.5).
+    Weekly: 78.2 in the week of 11-16, 8.4 and 9.8 in the last two.
+  - `/tools/`: 128 imp @ 42.1 (undiscovered at baseline). "tiktok shop fee calculator" 12 @ 8.0.
+  - `/why-tiktok-shop-payout-is-less-than-sales/`: 17 imp @ 17.2 (20 / 1 click @ 4.2).
+- **What this changes:**
+  - **The v1.A.1 `failed` verdict (2026-10-23) looks premature.** Its page improved ~38 places with
+    no edit to the page itself since. The cause isn't known: the September rewrite taking time, `/tools/` and
+    the other calculators being indexed from 11-16, or a Google update all fit. Per-query counts are
+    3–8 impressions, so confirm it holds before building on it.
+  - Calculator queries are reaching page 1–2; informational head terms sit at 50–90. That favours
+    calculator-led pages over guides when choosing among v1.O–v1.Q.
+  - Clicks are still ~1 per 28 days. More impressions haven't become traffic.
+- **Constraint (operator, 2026-12-30):** no manual steps. That rules out Search Console indexing
+  requests and hand-made link posts, so plans have to rely on code, content and automation.
+- **Open:** COGS discovery (code-side levers only: in-body links from crawled pages, sitemap
+  `lastmod`); `lastmod` needs a non-shallow build; link track still at 0 posts, so v1.N has
+  nothing to review. Re-check the fee calculator with v1.M on
+  2027-01-18.
