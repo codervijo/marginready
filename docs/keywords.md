@@ -95,3 +95,5 @@ does, with a weak SERP. v1.M targets it.
   v1.N (ads), v1.O (worth it), v1.P (dropship); the payout cluster moved to v1.Q.
 - **Renumbered 2026-11-23 (later):** a chart phase took v1.N; ads → v1.O, worth it → v1.P,
   dropship → v1.Q, payout cluster → v1.R.
+- **Renumbered 2026-12-30:** the sitemap `lastmod` fix took v1.O; ads → v1.P, worth it → v1.Q,
+  dropship → v1.R, payout cluster → v1.S.

@@ -782,7 +782,7 @@ https://search.google.com/search-console directly.
     the other calculators being indexed from 11-16, or a Google update all fit. Per-query counts are
     3–8 impressions, so confirm it holds before building on it.
   - Calculator queries are reaching page 1–2; informational head terms sit at 50–90. That favours
-    calculator-led pages over guides when choosing among v1.O–v1.Q.
+    calculator-led pages over guides when choosing among the planned pages (v1.P–v1.R).
   - Clicks are still ~1 per 28 days. More impressions haven't become traffic.
 - **Constraint (operator, 2026-12-30):** no manual steps. That rules out Search Console indexing
   requests and hand-made link posts, so plans have to rely on code, content and automation.
@@ -790,3 +790,19 @@ https://search.google.com/search-console directly.
   `lastmod`); `lastmod` needs a non-shallow build; link track still at 0 posts, so v1.N has
   nothing to review. Re-check the fee calculator with v1.M on
   2027-01-18.
+
+## 2026-12-30 — v1.O: get sitemap `lastmod` live (the untested half of v1.L)
+- **Status:** active
+- **Hypothesis:** Google last downloaded the sitemap on 2026-06-19 and it has never carried a
+  `lastmod`. Real per-page dates may get it re-read, which would give COGS a discovery path
+  that needs no manual step. Weak bet: Google has to fetch the sitemap once before it can see them.
+- **KPI:** (1) live sitemap has `lastmod` tags; (2) GSC `last_downloaded` moves past 2026-06-19;
+  (3) COGS leaves `url_is_unknown_to_google`.
+- **Baseline (2026-12-30):** 0 `lastmod` tags live; last downloaded 194 days ago; 10 of 11 indexed.
+- **Action:** `scripts/git-history.mjs`. Hosted builds fetch full git history before the sitemap is
+  written; dates are still omitted if that fails.
+- **Confound:** COGS may be discovered through its existing internal links anyway. Credit the
+  sitemap only if `last_downloaded` moves first.
+- **Deployed:** not yet.
+- **Result:** TBD — check KPI 1 right after deploy; review KPIs 2–3 8 weeks after deploy.
+- **Learning:** TBD.

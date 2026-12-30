@@ -206,18 +206,14 @@ describe('internal linking', () => {
   });
 });
 
-// v1.L discovery fix: sitemap <lastmod> must come from git history, never from
-// the build time, and must be skipped in a shallow clone.
+// Sitemap <lastmod> must come from git history, never from the build time. The
+// git behaviour itself is covered in git-history.test.js.
 describe('sitemap lastmod', () => {
   const config = readFileSync(join(process.cwd(), 'astro.config.mjs'), 'utf8');
 
-  it('derives lastmod from git log per page file', () => {
-    expect(config).toMatch(/serialize:/);
-    expect(config).toMatch(/'log', '-1', '--format=%cI'/);
-  });
-
-  it('refuses to use history from a shallow clone', () => {
-    expect(config).toMatch(/--is-shallow-repository/);
+  it('derives lastmod from git history per page file', () => {
+    expect(config).toMatch(/lastCommitDate = createLastmod\(\)/);
+    expect(config).toMatch(/lastCommitDate\(pageFile\(item\.url\)\)/);
   });
 
   it('never stamps lastmod with the build time', () => {

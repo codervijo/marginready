@@ -45,16 +45,18 @@ dashboard for a working product when picking up work here.
   unknown to Google, so it was extended. Query table re-pulled to `docs/gsc-queries-1023.csv`;
   it still has only 2 queries in positions 11–40, at 1 impression each.
 - [ ] **v1.I in progress** (operator chose (b) on 2026-10-23: deepen without GSC query
-  material). Payout schedule page deployed 2026-10-23 (review 2026-11-20). Payout-less not started: it ranks
+  material). Payout schedule page deployed 2026-10-23 (reviewed 2026-12-30). Payout-less not started: it ranks
   4.6 and has 2 confounds already, so get the operator's go before editing it. The v1.F
-  hold is over (reviewed 2026-10-31), but the operator's go is still needed. v1.R (was v1.J, then v1.K, then v1.L, then v1.P, then v1.Q) still
+  hold is over (reviewed 2026-10-31), but the operator's go is still needed. v1.S (was v1.J, then v1.K, then v1.L, then v1.P, then v1.Q, then v1.R) still
   deferred.
 - [ ] **v1.J page-quality fixes deployed 2026-10-23.** Left open from the audit,
   not scheduled: "Common questions" (7 pages) and "Sources" (4) are identical H2s across pages;
   FBT duplicate H2 and calculator card titles as H2s (logged as BUG-001 in `docs/bugs.md`); no content page has
   `og:image`; payout-less still has H1 = title and a 232-char description (held).
-- [ ] **2026-11-20: v1.C re-review.** If the FBT and COGS pages are still unknown, close
-  the entry as `abandoned` (untested).
+- [x] **Done 2026-12-30: v1.C, v1.I, v1.L and v1.M (discovery) reviews.** Next: v1.M position
+  and a fee calculator re-check on 2027-01-18.
+- [ ] **v1.O sitemap `lastmod` fix built 2026-12-30, not deployed.** After deploy, check that
+  `curl -s https://marginready.com/sitemap-0.xml | grep -c lastmod` is not 0.
 - [x] **Done 2026-10-31: v1.F review → `failed`.** Both payout pages were re-crawled
   10-19/20. Break-even was discovered, but that can't be credited to the links (6 pages
   crawled in one burst, all link it). `/tools/`, FBT and COGS are still unknown. The
@@ -81,8 +83,8 @@ dashboard for a working product when picking up work here.
   Liberation Sans, not the site font; the 8 content pages have no `og:image`. Open only
   if the operator wants it restyled or extended (relevant if the link track starts
   posting calculator URLs).
-- [ ] **Link track has not started** (`docs/links-log.md` is empty). Needs the operator's
-  own Reddit/Facebook accounts.
+- [x] **Link track stopped 2026-12-30** with 0 posts: it needs manual posting, which the
+  operator ruled out.
 
 ## Commands
 
