@@ -55,8 +55,8 @@ dashboard for a working product when picking up work here.
   `og:image`; payout-less still has H1 = title and a 232-char description (held).
 - [x] **Done 2026-12-30: v1.C, v1.I, v1.L and v1.M (discovery) reviews.** Next: v1.M position
   and a fee calculator re-check on 2027-01-18.
-- [ ] **v1.O sitemap `lastmod` fix built 2026-12-30, not deployed.** After deploy, check that
-  `curl -s https://marginready.com/sitemap-0.xml | grep -c lastmod` is not 0.
+- [x] **v1.O sitemap `lastmod` fix deployed 2026-12-30**, verified live on all 11 URLs. Review
+  the sitemap re-fetch and COGS discovery on 2027-02-24.
 - [x] **Done 2026-10-31: v1.F review → `failed`.** Both payout pages were re-crawled
   10-19/20. Break-even was discovered, but that can't be credited to the links (6 pages
   crawled in one burst, all link it). `/tools/`, FBT and COGS are still unknown. The

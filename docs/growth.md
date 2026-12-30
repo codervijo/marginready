@@ -803,6 +803,7 @@ https://search.google.com/search-console directly.
   written; dates are still omitted if that fails.
 - **Confound:** COGS may be discovered through its existing internal links anyway. Credit the
   sitemap only if `last_downloaded` moves first.
-- **Deployed:** not yet.
-- **Result:** TBD — check KPI 1 right after deploy; review KPIs 2–3 8 weeks after deploy.
+- **Deployed:** 2026-12-30 (pushed `2c74cf4`).
+- **Result:** KPI 1 met 2026-12-30: 11 of 11 live URLs have `lastmod`. KPIs 2–3 TBD — review
+  2027-02-24 (8 weeks).
 - **Learning:** TBD.
